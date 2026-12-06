@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@500;600&display=block"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #1a0f0b;
+        --ink: #fbf5ee;
+        --muted: rgba(251, 245, 238, 0.82);
+        --gold-1: #f6e2b3;
+        --gold-2: #d6a85a;
+        --gold-3: #fff4d6;
+        --font-display: "Cormorant Garamond", Georgia, serif;
+        --font-body: "Montserrat", Helvetica, Arial, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 45%; }
+
+      /* soft readability scrim behind the text zone (upper-middle, clear of IG header) */
+      .scrim {
+        position: absolute; left: 0; right: 0; top: 0; height: 980px;
+        background: linear-gradient(to bottom, rgba(20,10,6,0.62) 0%, rgba(20,10,6,0.38) 45%, rgba(20,10,6,0) 100%);
+      }
+      #dim { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 46%, rgba(26,14,9,0.55) 0%, rgba(14,7,4,0.88) 70%); opacity: 0; }
+
+      /* text zone: starts below the Instagram header, stays clear of the right-hand action rail */
+      .scene {
+        position: absolute; left: 90px; right: 90px; top: 330px;
+        display: flex; flex-direction: column; align-items: center; text-align: center;
+        color: var(--ink);
+        text-shadow: 0 2px 24px rgba(0,0,0,0.45);
+      }
+      .kicker {
+        font-family: var(--font-body); font-weight: 500; font-size: 30px;
+        letter-spacing: 0.42em; text-transform: uppercase; color: var(--muted);
+        padding-left: 0.42em;
+      }
+      .hero {
+        font-family: var(--font-display); font-weight: 600; font-size: 132px; line-height: 1.0;
+        margin-top: 18px; letter-spacing: -0.005em;
+      }
+      .hero.sm { font-size: 112px; }
+      .gold {
+        font-style: italic; font-weight: 500;
+        background: linear-gradient(100deg, var(--gold-2) 0%, var(--gold-1) 30%, var(--gold-3) 45%, var(--gold-1) 60%, var(--gold-2) 100%);
+        background-size: 250% 100%; background-position: 100% 0;
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        text-shadow: none; filter: drop-shadow(0 2px 16px rgba(0,0,0,0.35));
+        padding: 0 0.06em;
+      }
+      .w { display: inline-block; will-change: transform, opacity, filter; }
+      .hairline { width: 0; height: 1.5px; margin-top: 30px; background: linear-gradient(90deg, transparent, var(--gold-1), transparent); }
+
+      /* finale */
+      #finale { position: absolute; left: 0; right: 0; top: 400px; display: flex; flex-direction: column; align-items: center; }
+      #stage { perspective: 1400px; width: 640px; height: 302px; }
+      #logo3d { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+      #logo3d img { position: absolute; inset: 0; width: 100%; height: auto; backface-visibility: hidden; }
+      #logo3d .depth { filter: brightness(0.32) sepia(0.6); }
+      #logo3d .face { filter: drop-shadow(0 10px 30px rgba(0,0,0,0.55)); }
+      #shine {
+        position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(105deg, transparent 35%, rgba(255,246,220,0.85) 50%, transparent 65%);
+        background-size: 300% 100%; background-position: 120% 0;
+        -webkit-mask: url(logo-light.png) center / 100% auto no-repeat; mask: url(logo-light.png) center / 100% auto no-repeat;
+        transform: translateZ(1px); mix-blend-mode: screen;
+      }
+      #cta {
+        margin-top: 70px; padding: 26px 70px; border-radius: 999px;
+        border: 1.5px solid rgba(246, 226, 179, 0.85);
+        font-family: var(--font-body); font-weight: 600; font-size: 32px; letter-spacing: 0.3em;
+        text-transform: uppercase; color: var(--gold-1); padding-right: calc(70px - 0.3em);
+        background: rgba(20,10,6,0.35);
+      }
+      #url {
+        margin-top: 30px; font-family: var(--font-body); font-weight: 500; font-size: 28px;
+        letter-spacing: 0.22em; color: var(--muted);
+      }
+
+      /* tiny elegant glints */
+      .glint { position: absolute; width: 46px; height: 46px; opacity: 0; }
+      .glint svg { width: 100%; height: 100%; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20.4" data-width="1080" data-height="1920">
+      <video id="bg" class="clip" src="clean.mp4" playsinline data-has-audio="true"
+        data-start="0" data-duration="20.4" data-track-index="0"></video>
+      <div class="scrim"></div>
+      <div id="dim"></div>
+
+      <!-- 1 · hook -->
+      <div id="s1" class="scene">
+        <div class="kicker split">A ring every</div>
+        <div class="hero split">Queen <span class="gold">deserves</span></div>
+        <div class="hairline"></div>
+      </div>
+
+      <!-- 2 · material -->
+      <div id="s2" class="scene">
+        <div class="kicker split">AAA diamond-cut</div>
+        <div class="hero split"><span class="gold">Crystal</span></div>
+        <div class="hairline"></div>
+      </div>
+
+      <!-- 3 · quality + price -->
+      <div id="s3" class="scene">
+        <div class="kicker split">Top quality · Best price</div>
+        <div class="hero sm split"><span class="gold">guaranteed</span></div>
+        <div class="hairline"></div>
+      </div>
+
+      <!-- 4 · packaging -->
+      <div id="s4" class="scene">
+        <div class="kicker split">Comes with a</div>
+        <div class="hero sm split">Special <span class="gold">ring case</span></div>
+        <div class="hairline"></div>
+      </div>
+
+      <!-- 5 · drop time -->
+      <div id="s5" class="scene">
+        <div class="kicker split">Live on store tonight</div>
+        <div class="hero split"><span class="gold">7 PM</span></div>
+        <div class="hairline"></div>
+      </div>
+
+      <!-- glints -->
+      <div class="glint" id="g1" style="left:236px;top:300px"><svg viewBox="0 0 24 24"><path d="M12 0 C13 9 15 11 24 12 C15 13 13 15 12 24 C11 15 9 13 0 12 C9 11 11 9 12 0Z" fill="#fff4d6"/></svg></div>
+      <div class="glint" id="g2" style="left:820px;top:520px;width:30px;height:30px"><svg viewBox="0 0 24 24"><path d="M12 0 C13 9 15 11 24 12 C15 13 13 15 12 24 C11 15 9 13 0 12 C9 11 11 9 12 0Z" fill="#fff4d6"/></svg></div>
+      <div class="glint" id="g3" style="left:300px;top:560px;width:26px;height:26px"><svg viewBox="0 0 24 24"><path d="M12 0 C13 9 15 11 24 12 C15 13 13 15 12 24 C11 15 9 13 0 12 C9 11 11 9 12 0Z" fill="#fff4d6"/></svg></div>
+
+      <!-- finale: 3D logo -->
+      <div id="finale">
+        <div id="stage">
+          <div id="logo3d">
+            <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-14px)" />
+            <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-12px)" />
+            <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-10px)" />
+            <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-8px)" />
+            <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-6px)" />
+            <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-4px)" />
+            <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-2px)" />
+            <img class="face" src="logo-light.png" alt="Purpuls" />
+            <div id="shine"></div>
+          </div>
+        </div>
+        <div id="cta">Book yours now</div>
+        <div id="url">www.purpuls.com</div>
+      </div>
+    </div>
+
+    <script>
+      // split words into spans (deterministic, runs once before the timeline is built)
+      document.querySelectorAll(".split").forEach((el) => {
+        const walk = (node) => {
+          [...node.childNodes].forEach((n) => {
+            if (n.nodeType === 3) {
+              const frag = document.createDocumentFragment();
+              n.textContent.split(/(\s+)/).forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+                const s = document.createElement("span"); s.className = "w"; s.textContent = part; frag.appendChild(s);
+              });
+              n.replaceWith(frag);
+            } else if (n.nodeType === 1 && n.classList.contains("gold")) {
+              n.classList.add("w");
+            } else if (n.nodeType === 1) { walk(n); }
+          });
+        };
+        walk(el);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // slow, luxurious push-in on the footage
+      tl.fromTo("#bg", { scale: 1.0 }, { scale: 1.06, duration: 16.6, ease: "none" }, 0);
+
+      const scenes = [
+        ["#s1", 0.35, 4.9],
+        ["#s2", 4.9, 8.1],
+        ["#s3", 8.1, 11.0],
+        ["#s4", 11.0, 13.4],
+        ["#s5", 13.4, 16.4],
+      ];
+      scenes.forEach(([sel, start, end]) => {
+        const kicker = `${sel} .kicker .w`;
+        const hero = `${sel} .hero .w`;
+        const rule = `${sel} .hairline`;
+        const gold = `${sel} .gold`;
+        tl.set(sel, { opacity: 1 }, start);
+        // kicker: soft blur-in with tracking that settles
+        tl.fromTo(kicker, { opacity: 0, y: 14, filter: "blur(8px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out", stagger: 0.06 }, start);
+        // hero words rise out of a blur
+        tl.fromTo(hero, { opacity: 0, y: 46, filter: "blur(14px)", scale: 0.96 },
+          { opacity: 1, y: 0, filter: "blur(0px)", scale: 1, duration: 0.95, ease: "expo.out", stagger: 0.12 }, start + 0.25);
+        // hairline draws open
+        tl.fromTo(rule, { width: 0, opacity: 0 }, { width: 220, opacity: 1, duration: 0.9, ease: "power2.inOut" }, start + 0.55);
+        // gold shimmer sweep
+        tl.fromTo(gold, { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 1.6, ease: "sine.inOut" }, start + 0.7);
+        // exit: drift up into a blur
+        tl.to(`${sel} .w, ${rule}`, { opacity: 0, y: -22, filter: "blur(10px)", duration: 0.45, ease: "power2.in", stagger: 0.03 }, end - 0.55);
+        tl.set(sel, { opacity: 0 }, end);
+      });
+
+      // glints twinkle on key beats
+      [["#g1", 1.2], ["#g2", 5.6], ["#g3", 9.0], ["#g1", 14.0], ["#g2", 14.4]].forEach(([g, t]) => {
+        tl.fromTo(g, { opacity: 0, scale: 0.2, rotation: -30 }, { opacity: 1, scale: 1, rotation: 15, duration: 0.35, ease: "back.out(2)" }, t);
+        tl.to(g, { opacity: 0, scale: 0.3, rotation: 45, duration: 0.45, ease: "power2.in" }, t + 0.45);
+      });
+
+      // finale: dim the footage, 3D logo turns into place
+      tl.to("#dim", { opacity: 1, duration: 0.9, ease: "power2.inOut" }, 16.3);
+      tl.set("#finale", { opacity: 1 }, 16.5);
+      tl.fromTo("#logo3d", { rotationY: -78, rotationX: 14, z: -260, opacity: 0 },
+        { rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: 1.6, ease: "expo.out" }, 16.5);
+      tl.to("#logo3d", { rotationY: 9, rotationX: -3, duration: 1.4, ease: "sine.inOut" }, 18.1);
+      tl.to("#logo3d", { rotationY: 0, rotationX: 0, duration: 0.9, ease: "sine.inOut" }, 19.5);
+      tl.fromTo("#shine", { backgroundPosition: "120% 0" }, { backgroundPosition: "-20% 0", duration: 1.2, ease: "power2.inOut" }, 17.4);
+      tl.fromTo("#cta", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }, 17.5);
+      tl.fromTo("#url", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 17.8);
+      tl.to("#cta", { scale: 1.04, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 18.8);
+
+      tl.set("#finale", { opacity: 0 }, 0);
+      scenes.forEach(([sel]) => tl.set(sel, { opacity: 0 }, 0));
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
