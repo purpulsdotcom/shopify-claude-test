@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@500;600&family=Noto+Color+Emoji&display=block" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #1a0f0b; --ink: #fffaf4; --muted: rgba(255,250,244,0.88);
+        --gold-1: #f6e2b3; --gold-2: #d6a85a; --gold-3: #fff4d6;
+        --font-display: "Cormorant Garamond", Georgia, serif;
+        --font-body: "Montserrat", Helvetica, Arial, sans-serif;
+        --emoji: "Noto Color Emoji", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 62%; }
+
+      .scrim { position: absolute; left: 0; right: 0; top: 0; height: 940px;
+        background: linear-gradient(to bottom, rgba(18,10,8,0.74) 0%, rgba(18,10,8,0.56) 45%, rgba(18,10,8,0) 100%); }
+      #topfade { position: absolute; left: 0; right: 0; top: 0; height: 900px; opacity: 0;
+        background: linear-gradient(to bottom, rgba(16,8,6,0.88) 0%, rgba(16,8,6,0.66) 55%, rgba(16,8,6,0) 100%); }
+      #botfade { position: absolute; left: 0; right: 0; bottom: 0; height: 700px; opacity: 0;
+        background: linear-gradient(to top, rgba(16,8,6,0.8) 0%, rgba(16,8,6,0.45) 55%, rgba(16,8,6,0) 100%); }
+
+      .scene { position: absolute; left: 120px; right: 120px; top: 300px;
+        display: flex; flex-direction: column; align-items: center; text-align: center;
+        color: var(--ink); text-shadow: 0 2px 6px rgba(0,0,0,0.35), 0 4px 30px rgba(0,0,0,0.6); }
+      .line { font-family: var(--font-display); font-weight: 600; font-size: 116px; line-height: 1.1; white-space: nowrap; padding-bottom: 4px; }
+      .gold { font-style: italic; font-weight: 500;
+        background: linear-gradient(100deg, var(--gold-2) 0%, var(--gold-1) 30%, var(--gold-3) 45%, var(--gold-1) 60%, var(--gold-2) 100%);
+        background-size: 250% 100%; background-position: 100% 0;
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        text-shadow: none; filter: drop-shadow(0 1px 3px rgba(40,20,5,0.55)) drop-shadow(0 4px 22px rgba(0,0,0,0.6));
+        padding: 0.04em 0.1em 0.16em; margin: 0 -0.04em; }
+      .emoji { font-family: var(--emoji); font-style: normal; font-size: 92px; margin-left: 18px; text-shadow: none; vertical-align: 6px; }
+      .w { display: inline-block; }
+      .hairline { width: 0; height: 1.5px; margin-top: 26px; background: linear-gradient(90deg, transparent, var(--gold-1), transparent); }
+
+      /* Instagram-style mention pill */
+      .mention { position: absolute; left: 50%; top: 1500px; height: 86px; margin-left: -150px; width: 300px;
+        border-radius: 999px; background: rgba(20,10,8,0.42); border: 1.5px solid rgba(246,226,179,0.8);
+        display: flex; align-items: center; padding: 0 34px; gap: 14px; opacity: 0;
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+      .mention .at { font-family: var(--font-body); font-weight: 600; font-size: 40px; color: var(--gold-1); line-height: 1; }
+      .mention .slot { flex: 1; height: 2px; background: rgba(255,250,244,0.35); position: relative; top: 14px; }
+      .mention .caret { width: 3px; height: 44px; background: var(--gold-3); border-radius: 2px; }
+
+      #brand { position: absolute; left: 0; right: 0; top: 250px; display: flex; flex-direction: column; align-items: center; }
+      #stage { perspective: 1400px; width: 560px; height: 264px; }
+      #logo3d { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+      #logo3d img { position: absolute; inset: 0; width: 100%; height: auto; backface-visibility: hidden; }
+      #logo3d .depth { filter: brightness(0.32) sepia(0.6); }
+      #logo3d .face { filter: drop-shadow(0 10px 30px rgba(0,0,0,0.55)); }
+      #shine { position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(105deg, transparent 35%, rgba(255,246,220,0.9) 50%, transparent 65%);
+        background-size: 300% 100%; background-position: 120% 0;
+        -webkit-mask: url(logo-light.png) center top / 100% auto no-repeat; mask: url(logo-light.png) center top / 100% auto no-repeat;
+        transform: translateZ(1px); mix-blend-mode: screen; }
+      #url { margin-top: 26px; font-family: var(--font-body); font-weight: 500; font-size: 28px; line-height: 1.4;
+        letter-spacing: 0.24em; padding-left: 0.24em; color: var(--muted); text-shadow: 0 2px 16px rgba(0,0,0,0.6); }
+
+      .glint { position: absolute; width: 46px; height: 46px; opacity: 0; }
+      .glint svg { width: 100%; height: 100%; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11.8" data-width="1080" data-height="1920">
+      <video id="bg" class="clip" src="clean.mp4" playsinline data-has-audio="true" data-start="0" data-duration="11.8" data-track-index="0"></video>
+      <div class="scrim" id="scrim"></div>
+      <div id="topfade"></div>
+      <div id="botfade"></div>
+
+      <div id="s1" class="scene">
+        <div class="line split">Don't buy it</div>
+        <div class="line split"><span class="gold">yourself…</span></div>
+        <div class="hairline"></div>
+      </div>
+      <div id="s2" class="scene">
+        <div class="line split"><span class="gold">tag him!</span><span class="emoji" id="wink">😉</span></div>
+        <div class="hairline"></div>
+      </div>
+
+      <div class="glint" id="g1" style="left:640px;top:1390px;width:52px;height:52px"><svg viewBox="0 0 24 24"><path d="M12 0 C13 9 15 11 24 12 C15 13 13 15 12 24 C11 15 9 13 0 12 C9 11 11 9 12 0Z" fill="#fff"/></svg></div>
+      <div class="glint" id="g2" style="left:330px;top:1270px;width:44px;height:44px"><svg viewBox="0 0 24 24"><path d="M12 0 C13 9 15 11 24 12 C15 13 13 15 12 24 C11 15 9 13 0 12 C9 11 11 9 12 0Z" fill="#fff"/></svg></div>
+      <div class="glint" id="g3" style="left:585px;top:905px;width:50px;height:50px"><svg viewBox="0 0 24 24"><path d="M12 0 C13 9 15 11 24 12 C15 13 13 15 12 24 C11 15 9 13 0 12 C9 11 11 9 12 0Z" fill="#fff"/></svg></div>
+
+      <div class="mention" id="mention"><span class="at">@</span><span class="slot"></span><span class="caret" id="caret"></span></div>
+
+      <div id="brand">
+        <div id="stage"><div id="logo3d">
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-14px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-12px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-10px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-8px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-6px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-4px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-2px)" />
+          <img class="face" src="logo-light.png" alt="Purpuls" />
+          <div id="shine"></div>
+        </div></div>
+        <div id="url">www.purpuls.com</div>
+      </div>
+    </div>
+
+    <script>
+      document.querySelectorAll(".split").forEach((el) => {
+        const walk = (node) => {
+          [...node.childNodes].forEach((n) => {
+            if (n.nodeType === 3) {
+              const frag = document.createDocumentFragment();
+              n.textContent.split(/(\s+)/).forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+                const s = document.createElement("span"); s.className = "w"; s.textContent = part; frag.appendChild(s);
+              });
+              n.replaceWith(frag);
+            } else if (n.nodeType === 1 && (n.classList.contains("gold") || n.classList.contains("emoji"))) {
+              n.classList.add("w");
+            } else if (n.nodeType === 1) { walk(n); }
+          });
+        };
+        walk(el);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // gentle push-in per shot
+      tl.fromTo("#bg", { scale: 1.0 }, { scale: 1.05, duration: 4.27, ease: "none" }, 0);
+      tl.fromTo("#bg", { scale: 1.0 }, { scale: 1.05, duration: 2.4, ease: "none" }, 4.27);
+      tl.set("#bg", { transformOrigin: "56% 50%" }, 6.67);
+      tl.fromTo("#bg", { scale: 1.0 }, { scale: 1.09, duration: 5.13, ease: "sine.inOut" }, 6.67);
+
+      const reveal = (sel, start) => {
+        tl.set(sel, { opacity: 1 }, start);
+        tl.fromTo(sel + " .line .w", { opacity: 0, y: 40, filter: "blur(14px)", scale: 0.96 },
+          { opacity: 1, y: 0, filter: "blur(0px)", scale: 1, duration: 0.95, ease: "expo.out", stagger: 0.14 }, start);
+        tl.fromTo(sel + " .hairline", { width: 0, opacity: 0 }, { width: 220, opacity: 1, duration: 0.9, ease: "power2.inOut" }, start + 0.5);
+        tl.fromTo(sel + " .gold", { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 1.6, ease: "sine.inOut" }, start + 0.5);
+      };
+      const hide = (sel, end) => {
+        tl.to(sel + " .w, " + sel + " .hairline", { opacity: 0, y: -20, filter: "blur(10px)", duration: 0.45, ease: "power2.in", stagger: 0.03 }, end - 0.5);
+        tl.set(sel, { opacity: 0 }, end);
+      };
+
+      // 1 · the hook
+      reveal("#s1", 0.35); hide("#s1", 4.25);
+      // 2 · the punchline, wink pops on
+      reveal("#s2", 4.3);
+      tl.fromTo("#wink", { opacity: 0, scale: 0.2, rotation: -25, filter: "blur(0px)", y: 0 },
+        { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2.6)" }, 4.85);
+      tl.to("#wink", { rotation: 12, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 3 }, 5.6);
+      tl.fromTo("#mention", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 8.6);
+      [9.0, 9.6, 10.2, 10.8, 11.4].forEach((t) => {
+        tl.set("#caret", { opacity: 0 }, t); tl.set("#caret", { opacity: 1 }, t + 0.3);
+      });
+      hide("#s2", 7.0);
+
+      // sparkles on the ring
+      [["#g1", 1.6], ["#g2", 5.5], ["#g3", 8.2], ["#g3", 10.4]].forEach(([g, t]) => {
+        tl.fromTo(g, { opacity: 0, scale: 0.2, rotation: -30 }, { opacity: 1, scale: 1, rotation: 15, duration: 0.35, ease: "back.out(2)" }, t);
+        tl.to(g, { opacity: 0, scale: 0.3, rotation: 45, duration: 0.5, ease: "power2.in" }, t + 0.45);
+      });
+
+      // brand finale over the slow-mo try-on
+      tl.to("#scrim", { opacity: 0, duration: 0.8 }, 6.8);
+      tl.to(["#topfade", "#botfade"], { opacity: 1, duration: 0.9, ease: "power2.inOut" }, 6.8);
+      tl.set("#brand", { opacity: 1 }, 7.1);
+      tl.fromTo("#logo3d", { rotationY: -80, rotationX: 14, z: -260, opacity: 0 }, { rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: 1.6, ease: "expo.out" }, 7.1);
+      tl.to("#logo3d", { rotationY: 8, rotationX: -3, duration: 1.6, ease: "sine.inOut" }, 8.7);
+      tl.to("#logo3d", { rotationY: 0, rotationX: 0, duration: 1.4, ease: "sine.inOut" }, 10.3);
+      tl.fromTo("#shine", { backgroundPosition: "120% 0" }, { backgroundPosition: "-20% 0", duration: 1.2, ease: "power2.inOut" }, 8.0);
+      tl.fromTo("#url", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }, 8.1);
+      tl.to("#mention", { scale: 1.05, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 3 }, 9.6);
+
+      ["#s1", "#s2", "#brand"].forEach((s) => tl.set(s, { opacity: 0 }, 0));
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
