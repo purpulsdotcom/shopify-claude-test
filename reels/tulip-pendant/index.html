@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@500;600;700&family=Noto+Color+Emoji&display=block" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #160c0a; --ink: #fffaf4; --muted: rgba(255,250,244,0.84);
+        --gold-1: #f6e2b3; --gold-2: #d6a85a; --gold-3: #fff4d6; --rose: #b8324f;
+        --font-display: "Cormorant Garamond", Georgia, serif;
+        --font-body: "Montserrat", Helvetica, Arial, sans-serif;
+        --emoji: "Noto Color Emoji", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 50%; }
+
+      .scrim-top { position: absolute; left: 0; right: 0; top: 0; height: 820px;
+        background: linear-gradient(to bottom, rgba(14,10,6,0.8) 0%, rgba(14,10,6,0.56) 45%, rgba(14,10,6,0) 100%); }
+      .scrim-bot { position: absolute; left: 0; right: 0; bottom: 0; height: 820px;
+        background: linear-gradient(to top, rgba(14,10,6,0.82) 0%, rgba(14,10,6,0.62) 45%, rgba(14,10,6,0) 100%); }
+      #dim { position: absolute; inset: 0; opacity: 0;
+        background: radial-gradient(ellipse at 50% 42%, rgba(30,14,12,0.58) 0%, rgba(14,7,6,0.84) 78%); }
+
+      .scene { position: absolute; left: 110px; right: 110px; top: 300px;
+        display: flex; flex-direction: column; align-items: center; text-align: center;
+        color: var(--ink); text-shadow: 0 2px 6px rgba(0,0,0,0.35), 0 4px 30px rgba(0,0,0,0.6); }
+      .kicker { font-family: var(--font-body); font-weight: 500; font-size: 27px; line-height: 1.4;
+        letter-spacing: 0.34em; padding-left: 0.34em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+      .hero { font-family: var(--font-display); font-weight: 600; font-size: 104px; line-height: 1.12; margin-top: 10px; white-space: nowrap; padding-bottom: 4px; }
+      .sub { font-family: var(--font-body); font-weight: 500; font-size: 26px; line-height: 1.5; letter-spacing: 0.18em; padding-left: 0.18em; color: var(--muted); margin-top: 24px; white-space: nowrap; }
+      .gold { font-style: italic; font-weight: 500;
+        background: linear-gradient(100deg, var(--gold-2) 0%, var(--gold-1) 30%, var(--gold-3) 45%, var(--gold-1) 60%, var(--gold-2) 100%);
+        background-size: 250% 100%; background-position: 100% 0;
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        text-shadow: none; filter: drop-shadow(0 1px 3px rgba(40,20,5,0.55)) drop-shadow(0 4px 22px rgba(0,0,0,0.55));
+        padding: 0.04em 0.1em 0.16em; margin: 0 -0.04em; }
+      .emoji { font-family: var(--emoji); font-style: normal; font-size: 0.8em; margin-left: 12px; text-shadow: none; }
+      .w { display: inline-block; }
+      .hairline { width: 0; height: 1.5px; margin-top: 24px; background: linear-gradient(90deg, transparent, var(--gold-1), transparent); }
+
+      /* bottom: colours line (replaces the old bottom text) */
+      #colours { position: absolute; left: 110px; right: 110px; top: 1330px; display: flex; flex-direction: column; align-items: center;
+        color: var(--ink); text-shadow: 0 2px 6px rgba(0,0,0,0.4), 0 4px 26px rgba(0,0,0,0.6); }
+      #colours .line { font-family: var(--font-display); font-weight: 600; font-size: 58px; line-height: 1.15; white-space: nowrap; padding-bottom: 4px; }
+      .dots { display: flex; gap: 20px; margin-top: 20px; }
+      .dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(246,226,179,0.9); box-shadow: 0 2px 10px rgba(0,0,0,0.45); }
+      .tag { margin-top: 18px; font-family: var(--font-body); font-weight: 600; font-size: 17px; letter-spacing: 0.3em; padding-left: 0.3em;
+        color: rgba(255,250,244,0.72); text-transform: uppercase; }
+
+      /* swatch fills (from the listing's 6 colours) */
+      .c-rg { background: linear-gradient(135deg, #c62a40 0 50%, #2f8a4a 50% 100%); }
+      .c-pg { background: linear-gradient(135deg, #ea8db2 0 50%, #2f8a4a 50% 100%); }
+      .c-w  { background: radial-gradient(circle at 35% 30%, #ffffff, #ece7de); }
+      .c-p  { background: radial-gradient(circle at 35% 30%, #f9c4d8, #e88cb0); }
+      .c-s  { background: radial-gradient(circle at 35% 30%, #f3f4f6, #a9adb4); }
+      .c-sp { background: linear-gradient(135deg, #c3c7cd 0 50%, #ea8db2 50% 100%); }
+
+      /* end page */
+      #endcard { position: absolute; left: 0; right: 0; top: 0; bottom: 0; color: var(--ink); }
+      #stage { position: absolute; left: 50%; top: 190px; margin-left: -230px; perspective: 1400px; width: 460px; height: 217px; }
+      #logo3d { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+      #logo3d img { position: absolute; inset: 0; width: 100%; height: auto; backface-visibility: hidden; }
+      #logo3d .depth { filter: brightness(0.32) sepia(0.6); }
+      #logo3d .face { filter: drop-shadow(0 10px 30px rgba(0,0,0,0.55)); }
+      #shine { position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(105deg, transparent 35%, rgba(255,246,220,0.9) 50%, transparent 65%);
+        background-size: 300% 100%; background-position: 120% 0;
+        -webkit-mask: url(logo-light.png) center top / 100% auto no-repeat; mask: url(logo-light.png) center top / 100% auto no-repeat;
+        transform: translateZ(1px); mix-blend-mode: screen; }
+      .ec { position: absolute; left: 100px; right: 100px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+      #ec-title { top: 450px; }
+      #ec-title .t { font-family: var(--font-display); font-weight: 600; font-size: 78px; line-height: 1.1; white-space: nowrap; }
+      #ec-title .s { margin-top: 12px; font-family: var(--font-body); font-weight: 500; font-size: 22px; letter-spacing: 0.22em; padding-left: 0.22em; color: var(--muted); text-transform: uppercase; }
+      #ec-price { top: 620px; flex-direction: row; justify-content: center; align-items: center; gap: 26px; }
+      #ec-price .now { font-family: var(--font-display); font-weight: 700; font-size: 124px; line-height: 1.1; padding-bottom: 6px; }
+      #ec-price .col { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+      #ec-price .was { font-family: var(--font-body); font-weight: 500; font-size: 32px; color: rgba(255,250,244,0.6); position: relative; }
+      #ec-price .was::after { content: ""; position: absolute; left: -4px; right: -4px; top: 52%; height: 2px; background: rgba(255,250,244,0.75); transform-origin: left center; transform: scaleX(var(--strike, 1)); }
+      #ec-price .off { font-family: var(--font-body); font-weight: 700; font-size: 24px; letter-spacing: 0.14em; color: #fff; background: var(--rose); padding: 10px 18px 10px 20px; border-radius: 999px; box-shadow: 0 6px 20px rgba(184,50,79,0.45); }
+      #ec-sw { top: 820px; }
+      #ec-sw .row { display: flex; gap: 22px; }
+      #ec-sw .sw { width: 118px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+      #ec-sw .sw .dot { width: 62px; height: 62px; border-width: 2.5px; }
+      #ec-sw .sw span { font-family: var(--font-body); font-weight: 500; font-size: 17px; letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; }
+      #ec-sw .cap { margin-bottom: 22px; font-family: var(--font-body); font-weight: 600; font-size: 20px; letter-spacing: 0.3em; padding-left: 0.3em; color: var(--gold-1); text-transform: uppercase; }
+      #ec-trust { top: 1040px; }
+      #ec-trust .row { display: flex; gap: 14px; align-items: center; font-family: var(--font-body); font-weight: 600; font-size: 21px; letter-spacing: 0.08em; color: var(--ink); text-transform: uppercase; white-space: nowrap; }
+      #ec-trust .row i { font-style: normal; color: var(--gold-2); }
+      #ec-trust .love { margin-top: 18px; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 40px; color: var(--gold-1); }
+      #ec-cta { top: 1200px; }
+      #ec-cta .pill { padding: 24px 58px; border-radius: 999px; background: linear-gradient(100deg, #e9c98b, #f8e7bf 50%, #d9ac63);
+        font-family: var(--font-body); font-weight: 700; font-size: 30px; letter-spacing: 0.2em; padding-right: calc(58px - 0.2em); color: #2a160c;
+        box-shadow: 0 10px 34px rgba(214,168,90,0.35); white-space: nowrap; }
+      #ec-cta .note { margin-top: 18px; font-family: var(--font-body); font-weight: 500; font-size: 17px; letter-spacing: 0.24em; padding-left: 0.24em; color: rgba(255,250,244,0.6); text-transform: uppercase; }
+
+      .glint { position: absolute; width: 46px; height: 46px; opacity: 0; }
+      .glint svg { width: 100%; height: 100%; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="17.3" data-width="1080" data-height="1920">
+      <video id="bg" class="clip" src="clean.mp4" playsinline data-has-audio="true" data-start="0" data-duration="17.3" data-track-index="0"></video>
+      <div class="scrim-top" id="st"></div>
+      <div class="scrim-bot" id="sb"></div>
+      <div id="dim"></div>
+
+      <div id="s1" class="scene"><div class="kicker split">One tiny tulip</div><div class="hero split">Endless <span class="gold">compliments</span></div><div class="hairline"></div></div>
+      <div id="s2" class="scene"><div class="kicker split">Multi-layer</div><div class="hero split">18K <span class="gold">gold</span> plated</div><div class="sub split">Tarnish-free · Skin friendly</div></div>
+      <div id="s3" class="scene"><div class="kicker split">The crystal is</div><div class="hero split">Set, not <span class="gold">glued</span></div><div class="sub split">Won't cloud or fall out</div></div>
+
+      <div id="colours">
+        <div class="line split">Available in <span class="gold">6 stunning colours</span></div>
+        <div class="dots"><i class="dot c-rg"></i><i class="dot c-pg"></i><i class="dot c-w"></i><i class="dot c-p"></i><i class="dot c-s"></i><i class="dot c-sp"></i></div>
+        <div class="tag">Pendant only</div>
+      </div>
+
+      <div class="glint" id="g1" style="left:560px;top:940px;width:44px;height:44px"><svg viewBox="0 0 24 24"><path d="M12 0 C13 9 15 11 24 12 C15 13 13 15 12 24 C11 15 9 13 0 12 C9 11 11 9 12 0Z" fill="#fff"/></svg></div>
+      <div class="glint" id="g2" style="left:820px;top:640px;width:30px;height:30px"><svg viewBox="0 0 24 24"><path d="M12 0 C13 9 15 11 24 12 C15 13 13 15 12 24 C11 15 9 13 0 12 C9 11 11 9 12 0Z" fill="#fff4d6"/></svg></div>
+
+      <div id="endcard">
+        <div id="stage"><div id="logo3d">
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-14px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-12px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-10px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-8px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-6px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-4px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-2px)" />
+          <img class="face" src="logo-light.png" alt="Purpuls" />
+          <div id="shine"></div>
+        </div></div>
+        <div class="ec" id="ec-title"><div class="t">The Viral <span class="gold">Tulip</span> Pendant</div><div class="s">+ Free premium box</div></div>
+        <div class="ec" id="ec-price">
+          <div class="now"><span class="gold">Rs 1,399</span></div>
+          <div class="col"><div class="was">Rs 2,699</div><div class="off">48% OFF</div></div>
+        </div>
+        <div class="ec" id="ec-sw">
+          <div class="cap">6 colours</div>
+          <div class="row">
+            <div class="sw"><i class="dot c-rg"></i><span>Red + Green</span></div>
+            <div class="sw"><i class="dot c-pg"></i><span>Pink + Green</span></div>
+            <div class="sw"><i class="dot c-w"></i><span>White</span></div>
+            <div class="sw"><i class="dot c-p"></i><span>Pink</span></div>
+            <div class="sw"><i class="dot c-s"></i><span>Silver</span></div>
+            <div class="sw"><i class="dot c-sp"></i><span>Silver + Pink</span></div>
+          </div>
+        </div>
+        <div class="ec" id="ec-trust">
+          <div class="row"><span>Cash on Delivery</span><i>✦</i><span>2-Year Warranty</span><i>✦</i><span>14-Day Returns</span></div>
+          <div class="love">Loved by 15K+ customers</div>
+        </div>
+        <div class="ec" id="ec-cta"><div class="pill">Shop now · purpuls.com</div><div class="note">Pendant only · Box: green or navy</div></div>
+      </div>
+    </div>
+
+    <script>
+      document.querySelectorAll(".split").forEach((el) => {
+        const walk = (node) => {
+          [...node.childNodes].forEach((n) => {
+            if (n.nodeType === 3) {
+              const frag = document.createDocumentFragment();
+              n.textContent.split(/(\s+)/).forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+                const s = document.createElement("span"); s.className = "w"; s.textContent = part; frag.appendChild(s);
+              });
+              n.replaceWith(frag);
+            } else if (n.nodeType === 1 && (n.classList.contains("gold") || n.classList.contains("emoji"))) {
+              n.classList.add("w");
+            } else if (n.nodeType === 1) { walk(n); }
+          });
+        };
+        walk(el);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#bg", { scale: 1.0 }, { scale: 1.06, duration: 10.4, ease: "none" }, 0);
+
+      const reveal = (sel, start) => {
+        tl.set(sel, { opacity: 1 }, start);
+        tl.fromTo(sel + " .kicker .w", { opacity: 0, y: 14, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out", stagger: 0.06 }, start);
+        tl.fromTo(sel + " .hero .w", { opacity: 0, y: 40, filter: "blur(14px)", scale: 0.96 }, { opacity: 1, y: 0, filter: "blur(0px)", scale: 1, duration: 0.95, ease: "expo.out", stagger: 0.12 }, start + 0.2);
+        tl.fromTo(sel + " .sub .w", { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out", stagger: 0.05 }, start + 0.6);
+        tl.fromTo(sel + " .hairline", { width: 0, opacity: 0 }, { width: 220, opacity: 1, duration: 0.9, ease: "power2.inOut" }, start + 0.5);
+        tl.fromTo(sel + " .gold", { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 1.6, ease: "sine.inOut" }, start + 0.6);
+      };
+      const hide = (sel, end) => {
+        tl.to(sel + " .w, " + sel + " .hairline", { opacity: 0, y: -20, filter: "blur(10px)", duration: 0.45, ease: "power2.in", stagger: 0.025 }, end - 0.5);
+        tl.set(sel, { opacity: 0 }, end);
+      };
+      reveal("#s1", 0.45); hide("#s1", 3.8);
+      reveal("#s2", 3.9);  hide("#s2", 7.05);
+      reveal("#s3", 7.25); hide("#s3", 10.3);
+
+      // colours line + dots lighting one by one
+      tl.fromTo("#colours .line .w", { opacity: 0, y: 18, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out", stagger: 0.08 }, 1.1);
+      tl.fromTo("#colours .gold", { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 1.6, ease: "sine.inOut" }, 1.6);
+      tl.fromTo("#colours .dot", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.4)", stagger: 0.12 }, 1.8);
+      tl.fromTo("#colours .tag", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 2.7);
+      [4.4, 6.4, 8.4].forEach((t) => tl.to("#colours .dot", { scale: 1.22, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.09 }, t));
+      tl.to("#colours", { opacity: 0, y: 20, filter: "blur(8px)", duration: 0.5, ease: "power2.in" }, 10.0);
+
+      [["#g1", 2.2], ["#g2", 5.3], ["#g1", 8.9]].forEach(([g, t]) => {
+        tl.fromTo(g, { opacity: 0, scale: 0.2, rotation: -30 }, { opacity: 1, scale: 1, rotation: 15, duration: 0.35, ease: "back.out(2)" }, t);
+        tl.to(g, { opacity: 0, scale: 0.3, rotation: 45, duration: 0.5, ease: "power2.in" }, t + 0.45);
+      });
+
+      // END PAGE (from the product listing)
+      const E = 10.4;
+      tl.to("#bg", { filter: "blur(14px)", scale: 1.12, duration: 1.0, ease: "power2.inOut" }, E - 0.2);
+      tl.to("#dim", { opacity: 1, duration: 0.9, ease: "power2.inOut" }, E - 0.2);
+      tl.to(["#st", "#sb"], { opacity: 0, duration: 0.6 }, E);
+      tl.set("#endcard", { opacity: 1 }, E);
+      tl.fromTo("#logo3d", { rotationY: -80, rotationX: 14, z: -260, opacity: 0 }, { rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: 1.5, ease: "expo.out" }, E + 0.1);
+      tl.to("#logo3d", { rotationY: 7, rotationX: -3, duration: 2.2, ease: "sine.inOut" }, E + 1.6);
+      tl.to("#logo3d", { rotationY: 0, rotationX: 0, duration: 2.0, ease: "sine.inOut" }, E + 3.8);
+      tl.fromTo("#shine", { backgroundPosition: "120% 0" }, { backgroundPosition: "-20% 0", duration: 1.2, ease: "power2.inOut" }, E + 1.0);
+      tl.fromTo("#shine", { backgroundPosition: "120% 0" }, { backgroundPosition: "-20% 0", duration: 1.2, ease: "power2.inOut" }, E + 5.0);
+      const up = (sel, t, d = 0.8) => tl.fromTo(sel, { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: d, ease: "power3.out" }, t);
+      up("#ec-title .t", E + 0.7); up("#ec-title .s", E + 1.0);
+      up("#ec-price .now", E + 1.3, 0.9);
+      tl.fromTo("#ec-price .now .gold", { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 1.6, ease: "sine.inOut" }, E + 1.6);
+      up("#ec-price .was", E + 1.6);
+      tl.fromTo("#ec-price .was", { "--strike": 0 }, { "--strike": 1, duration: 0.5, ease: "power2.out" }, E + 2.0);
+      tl.fromTo("#ec-price .off", { opacity: 0, scale: 0.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2.6)" }, E + 2.3);
+      up("#ec-sw .cap", E + 2.3);
+      tl.fromTo("#ec-sw .sw", { opacity: 0, y: 24, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.8)", stagger: 0.1 }, E + 2.5);
+      up("#ec-trust .row", E + 3.3); up("#ec-trust .love", E + 3.6);
+      up("#ec-cta .pill", E + 4.0, 0.9); up("#ec-cta .note", E + 4.4);
+      tl.to("#ec-cta .pill", { scale: 1.05, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 3 }, E + 5.0);
+
+      ["#s1", "#s2", "#s3", "#endcard"].forEach((s) => tl.set(s, { opacity: 0 }, 0));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
