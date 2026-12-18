@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js"></script>
+<style>
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#wm{position:absolute;left:0;right:0;top:1200px;display:flex;align-items:center;justify-content:center;gap:22px;opacity:0}
+#wm .t{font-family:'Montserrat',sans-serif;font-weight:600;font-size:36px;letter-spacing:0.26em;color:#fff;
+  padding-left:0.26em;text-shadow:0 1px 2px rgba(0,0,0,.55),0 2px 14px rgba(0,0,0,.45)}
+#wm .ln{width:46px;height:2px;background:linear-gradient(90deg,rgba(242,214,160,0),#f2d6a0);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+#wm .ln.r{background:linear-gradient(90deg,#f2d6a0,rgba(242,214,160,0))}
+#glow{position:absolute;left:190px;right:190px;top:1170px;height:120px;border-radius:60px;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 70%);opacity:0}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="9.5" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="clean.mp4" data-start="0" data-duration="9.5" muted playsinline></video>
+  <div id="glow"></div>
+  <div id="wm"><span class="ln"></span><span class="t">www.purpuls.com</span><span class="ln r"></span></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#glow",{opacity:0},{opacity:1,duration:0.8,ease:"power2.out"},0.3)
+  .fromTo("#wm",{opacity:0,y:14,filter:"blur(6px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},0.35)
+  .fromTo("#wm .ln",{width:0},{width:46,duration:0.8,ease:"power2.out"},0.7)
+  .to("#wm",{opacity:1,duration:0.1},9.4);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+</script>
+</body></html>
