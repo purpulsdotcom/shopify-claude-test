@@ -1,0 +1,1 @@
+[0:v]delogo=x=424:y=2186:w=594:h=58,split[a][b];[b]crop=594:58:424:2186,gblur=sigma=3,noise=alls=5:allf=t[p];[a][p]overlay=424:2186[c];[c][1:v]overlay
