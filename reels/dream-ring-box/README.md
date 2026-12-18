@@ -1,0 +1,2 @@
+Source: IMG_9165.MP4. Only edit: bottom watermark replaced with "www.purpuls.com" (Quicksand 16px, centred, y=1071). Audio copied untouched; 720x1280 @30fps, 35.2s.
+ffmpeg filter: [0:v]delogo=x=333:y=1068:w=56:h=21,split[a][b];[b]crop=56:21:333:1068,noise=alls=14:allf=t[p];[a][p]overlay=333:1068,drawtext=fontfile=../img9163/fonts/Quicksand.ttf:text='www.purpuls.com':fontsize=16:fontcolor=white:x=(w-tw)/2:y=1071:shadowx=0:shadowy=1:shadowcolor=black@0.45[v]
