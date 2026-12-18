@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@500;600;700&family=Noto+Color+Emoji&display=block" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #160c0a; --ink: #fffaf4; --muted: rgba(255,250,244,0.88);
+        --gold-1: #f6e2b3; --gold-2: #d6a85a; --gold-3: #fff4d6; --rose: #b8324f;
+        --font-display: "Cormorant Garamond", Georgia, serif;
+        --font-body: "Montserrat", Helvetica, Arial, sans-serif;
+        --emoji: "Noto Color Emoji", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 54% 32%; }
+
+      /* soft dark band behind the text area (y ~ 880-1300), keeps text readable over skin */
+      #band { position: absolute; left: 0; right: 0; top: 760px; height: 760px;
+        background: linear-gradient(to bottom, rgba(20,10,6,0) 0%, rgba(20,10,6,0.55) 26%, rgba(20,10,6,0.66) 55%, rgba(20,10,6,0.5) 78%, rgba(20,10,6,0) 100%); }
+      #dim { position: absolute; inset: 0; opacity: 0;
+        background: radial-gradient(ellipse at 50% 45%, rgba(30,14,12,0.6) 0%, rgba(14,7,6,0.86) 80%); }
+
+      .scene { position: absolute; left: 100px; right: 100px; top: 950px;
+        display: flex; flex-direction: column; align-items: center; text-align: center;
+        color: var(--ink); text-shadow: 0 2px 6px rgba(0,0,0,0.4), 0 4px 30px rgba(0,0,0,0.6); }
+      .kicker { font-family: var(--font-body); font-weight: 600; font-size: 28px; line-height: 1.4;
+        letter-spacing: 0.32em; padding-left: 0.32em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+      .hero { font-family: var(--font-display); font-weight: 600; font-size: 108px; line-height: 1.12; margin-top: 8px; white-space: nowrap; padding-bottom: 4px; }
+      .sub { font-family: var(--font-body); font-weight: 500; font-size: 28px; line-height: 1.5; letter-spacing: 0.14em; padding-left: 0.14em; color: var(--muted); margin-top: 18px; white-space: nowrap; }
+      .gold { font-style: italic; font-weight: 500;
+        background: linear-gradient(100deg, var(--gold-2) 0%, var(--gold-1) 30%, var(--gold-3) 45%, var(--gold-1) 60%, var(--gold-2) 100%);
+        background-size: 250% 100%; background-position: 100% 0;
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        text-shadow: none; filter: drop-shadow(0 1px 3px rgba(40,20,5,0.6)) drop-shadow(0 4px 22px rgba(0,0,0,0.6));
+        padding: 0.04em 0.1em 0.16em; margin: 0 -0.04em; }
+      .emoji { font-family: var(--emoji); font-style: normal; font-size: 0.72em; margin-left: 14px; text-shadow: none; }
+      .w { display: inline-block; }
+      .hairline { width: 0; height: 1.5px; margin-top: 20px; background: linear-gradient(90deg, transparent, var(--gold-1), transparent); }
+
+      /* product details part (9-11s) */
+      #info { position: absolute; left: 90px; right: 90px; top: 880px; display: flex; flex-direction: column; align-items: center; text-align: center;
+        color: var(--ink); text-shadow: 0 2px 6px rgba(0,0,0,0.45), 0 4px 26px rgba(0,0,0,0.6); }
+      #info .name { font-family: var(--font-display); font-weight: 600; font-size: 80px; line-height: 1.1; white-space: nowrap; padding-bottom: 4px; }
+      #info .spec { margin-top: 12px; font-family: var(--font-body); font-weight: 600; font-size: 24px; letter-spacing: 0.22em; padding-left: 0.22em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+      #info .row { display: flex; gap: 28px; margin-top: 30px; }
+      #info .sw { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      .dot { width: 54px; height: 54px; border-radius: 50%; border: 2.5px solid rgba(246,226,179,0.95); box-shadow: 0 3px 12px rgba(0,0,0,0.5); }
+      #info .sw span { font-family: var(--font-body); font-weight: 600; font-size: 19px; letter-spacing: 0.06em; color: var(--ink); }
+      #info .price { display: flex; align-items: center; gap: 22px; margin-top: 26px; }
+      #info .now { font-family: var(--font-display); font-weight: 700; font-size: 84px; line-height: 1.05; padding-bottom: 4px; }
+      #info .was { font-family: var(--font-body); font-weight: 500; font-size: 30px; color: rgba(255,250,244,0.7); position: relative; }
+      #info .was::after { content: ""; position: absolute; left: -4px; right: -4px; top: 52%; height: 2px; background: rgba(255,250,244,0.85); transform-origin: left center; transform: scaleX(var(--strike, 1)); }
+      .off { font-family: var(--font-body); font-weight: 700; font-size: 24px; letter-spacing: 0.12em; color: #fff; background: var(--rose); padding: 10px 18px 10px 20px; border-radius: 999px; box-shadow: 0 6px 20px rgba(184,50,79,0.45); text-shadow: none; }
+
+      /* stone colours from the listing */
+      .c-w { background: radial-gradient(circle at 35% 30%, #ffffff, #dfe6ee); }
+      .c-p { background: radial-gradient(circle at 35% 30%, #fbd0e0, #e27fa6); }
+      .c-g { background: radial-gradient(circle at 35% 30%, #7fd59b, #1f7a45); }
+      .c-r { background: radial-gradient(circle at 35% 30%, #ef6b78, #a3172e); }
+      .c-b { background: radial-gradient(circle at 35% 30%, #5b5b60, #111114); }
+
+      /* replacement watermark: clean, minimal */
+      #url { position: absolute; left: 0; right: 0; top: 1236px; text-align: center;
+        font-family: var(--font-body); font-weight: 500; font-size: 22px; letter-spacing: 0.34em; padding-left: 0.34em;
+        color: rgba(255,250,244,0.82); text-shadow: 0 1px 4px rgba(0,0,0,0.55), 0 2px 16px rgba(0,0,0,0.45); }
+
+      /* end: 3D logo */
+      #endcard { position: absolute; inset: 0; color: var(--ink); }
+      #stage { position: absolute; left: 50%; top: 560px; margin-left: -330px; perspective: 1600px; width: 660px; height: 311px; }
+      #logo3d { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+      #logo3d img { position: absolute; inset: 0; width: 100%; height: auto; backface-visibility: hidden; }
+      #logo3d .depth { filter: brightness(0.32) sepia(0.6); }
+      #logo3d .face { filter: drop-shadow(0 12px 34px rgba(0,0,0,0.6)); }
+      #shine { position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(105deg, transparent 35%, rgba(255,246,220,0.9) 50%, transparent 65%);
+        background-size: 300% 100%; background-position: 120% 0;
+        -webkit-mask: url(logo-light.png) center top / 100% auto no-repeat; mask: url(logo-light.png) center top / 100% auto no-repeat;
+        transform: translateZ(1px); mix-blend-mode: screen; }
+      .ec { position: absolute; left: 100px; right: 100px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+      #ec-line { top: 960px; }
+      #ec-line .t { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 52px; color: var(--gold-1); white-space: nowrap; }
+      #ec-cta { top: 1060px; }
+      #ec-cta .pill { padding: 22px 54px; border-radius: 999px; background: linear-gradient(100deg, #e9c98b, #f8e7bf 50%, #d9ac63);
+        font-family: var(--font-body); font-weight: 700; font-size: 30px; letter-spacing: 0.2em; padding-right: calc(54px - 0.2em); color: #2a160c;
+        box-shadow: 0 10px 34px rgba(214,168,90,0.35); white-space: nowrap; }
+      #ec-cta .note { margin-top: 20px; font-family: var(--font-body); font-weight: 600; font-size: 20px; letter-spacing: 0.24em; padding-left: 0.24em; color: rgba(255,250,244,0.78); text-transform: uppercase; white-space: nowrap; }
+
+      .glint { position: absolute; opacity: 0; }
+      .glint svg { width: 100%; height: 100%; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="13.5" data-width="1080" data-height="1920">
+      <video id="bg" class="clip" src="clean.mp4" playsinline muted data-start="0" data-duration="13.5" data-track-index="0"></video>
+      <div id="band"></div>
+      <div id="dim"></div>
+
+      <div id="s1" class="scene"><div class="kicker split">Three rings</div><div class="hero split">One <span class="gold">crown</span><span class="emoji">👑</span></div><div class="hairline"></div></div>
+      <div id="s2" class="scene"><div class="kicker split">Stack it or style it solo</div><div class="hero split">Wear it <span class="gold">3 ways</span></div></div>
+      <div id="s3" class="scene"><div class="kicker split">Fully adjustable</div><div class="hero split">No ring size <span class="gold">needed</span></div></div>
+
+      <div id="info">
+        <div class="name">The Rapunzel <span class="gold">Queen</span> Ring</div>
+        <div class="spec">3 pieces · Marquise CZ · Stainless steel</div>
+        <div class="row">
+          <div class="sw"><i class="dot c-w"></i><span>White</span></div>
+          <div class="sw"><i class="dot c-p"></i><span>Pink</span></div>
+          <div class="sw"><i class="dot c-g"></i><span>Green</span></div>
+          <div class="sw"><i class="dot c-r"></i><span>Red</span></div>
+          <div class="sw"><i class="dot c-b"></i><span>Black</span></div>
+        </div>
+        <div class="price"><div class="now"><span class="gold">Rs 1,799</span></div><div class="was">Rs 5,999</div><div class="off">70% OFF</div></div>
+      </div>
+
+      <div id="url">www.purpuls.com</div>
+
+      <div class="glint" id="g1" style="left:640px;top:470px;width:48px;height:48px"><svg viewBox="0 0 24 24"><path d="M12 0 C13 9 15 11 24 12 C15 13 13 15 12 24 C11 15 9 13 0 12 C9 11 11 9 12 0Z" fill="#fff"/></svg></div>
+      <div class="glint" id="g2" style="left:520px;top:600px;width:30px;height:30px"><svg viewBox="0 0 24 24"><path d="M12 0 C13 9 15 11 24 12 C15 13 13 15 12 24 C11 15 9 13 0 12 C9 11 11 9 12 0Z" fill="#fff4d6"/></svg></div>
+
+      <div id="endcard">
+        <div id="stage"><div id="logo3d">
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-16px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-13px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-10px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-8px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-6px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-4px)" />
+          <img class="depth" src="logo-light.png" alt="" style="transform:translateZ(-2px)" />
+          <img class="face" src="logo-light.png" alt="Purpuls" />
+          <div id="shine"></div>
+        </div></div>
+        <div class="ec" id="ec-line"><div class="t">because we sell the real</div></div>
+        <div class="ec" id="ec-cta"><div class="pill">Shop now · purpuls.com</div><div class="note">Cash on Delivery · 3–5 day delivery</div></div>
+      </div>
+    </div>
+
+    <script>
+      document.querySelectorAll(".split").forEach((el) => {
+        const walk = (node) => {
+          [...node.childNodes].forEach((n) => {
+            if (n.nodeType === 3) {
+              const frag = document.createDocumentFragment();
+              n.textContent.split(/(\s+)/).forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+                const s = document.createElement("span"); s.className = "w"; s.textContent = part; frag.appendChild(s);
+              });
+              n.replaceWith(frag);
+            } else if (n.nodeType === 1 && (n.classList.contains("gold") || n.classList.contains("emoji"))) {
+              n.classList.add("w");
+            } else if (n.nodeType === 1) { walk(n); }
+          });
+        };
+        walk(el);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#bg", { scale: 1.0 }, { scale: 1.05, duration: 9.0, ease: "none" }, 0);
+      // gentle push-in on the held final frame (9-11s)
+      tl.to("#bg", { scale: 1.12, duration: 2.0, ease: "sine.inOut" }, 9.0);
+
+      const reveal = (sel, start) => {
+        tl.set(sel, { opacity: 1 }, start);
+        tl.fromTo(sel + " .kicker .w", { opacity: 0, y: 14, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out", stagger: 0.05 }, start);
+        tl.fromTo(sel + " .hero .w", { opacity: 0, y: 40, filter: "blur(14px)", scale: 0.96 }, { opacity: 1, y: 0, filter: "blur(0px)", scale: 1, duration: 0.9, ease: "expo.out", stagger: 0.12 }, start + 0.15);
+        tl.fromTo(sel + " .hairline", { width: 0, opacity: 0 }, { width: 220, opacity: 1, duration: 0.8, ease: "power2.inOut" }, start + 0.5);
+        tl.fromTo(sel + " .gold", { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 1.5, ease: "sine.inOut" }, start + 0.5);
+      };
+      const hide = (sel, end) => {
+        tl.to(sel + " .w, " + sel + " .hairline", { opacity: 0, y: -18, filter: "blur(10px)", duration: 0.4, ease: "power2.in", stagger: 0.02 }, end - 0.45);
+        tl.set(sel, { opacity: 0 }, end);
+      };
+      reveal("#s1", 0.3);  hide("#s1", 3.1);
+      reveal("#s2", 3.25); hide("#s2", 6.0);
+      reveal("#s3", 6.15); hide("#s3", 8.9);
+
+      // url watermark: soft fade in, stays until the end page
+      tl.fromTo("#url", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 0.2);
+      tl.to("#url", { opacity: 0, duration: 0.3 }, 8.7);
+
+      // 9-11s: product details from the listing
+      const I = 8.95;
+      tl.set("#info", { opacity: 1 }, I);
+      tl.to("#band", { opacity: 1.0, duration: 0.3 }, I);
+      tl.fromTo("#info .name", { opacity: 0, y: 26, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, I);
+      tl.fromTo("#info .name .gold", { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 1.2, ease: "sine.inOut" }, I + 0.3);
+      tl.fromTo("#info .spec", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, I + 0.15);
+      tl.fromTo("#info .sw", { opacity: 0, scale: 0.4, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2.2)", stagger: 0.06 }, I + 0.25);
+      tl.fromTo("#info .now", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, I + 0.45);
+      tl.fromTo("#info .now .gold", { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 1.2, ease: "sine.inOut" }, I + 0.6);
+      tl.fromTo("#info .was", { opacity: 0 }, { opacity: 1, duration: 0.35 }, I + 0.55);
+      tl.fromTo("#info .was", { "--strike": 0 }, { "--strike": 1, duration: 0.35, ease: "power2.out" }, I + 0.75);
+      tl.fromTo("#info .off", { opacity: 0, scale: 0.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.6)" }, I + 0.85);
+      tl.to("#info .dot", { scale: 1.18, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.06 }, I + 1.2);
+      tl.to("#info", { opacity: 0, y: -16, filter: "blur(8px)", duration: 0.35, ease: "power2.in" }, 10.75);
+      tl.set("#info", { filter: "none" }, 11.15);
+
+      [["#g1", 5.2], ["#g2", 7.4], ["#g1", 8.4]].forEach(([g, t]) => {
+        tl.fromTo(g, { opacity: 0, scale: 0.2, rotation: -30 }, { opacity: 1, scale: 1, rotation: 15, duration: 0.35, ease: "back.out(2)" }, t);
+        tl.to(g, { opacity: 0, scale: 0.3, rotation: 45, duration: 0.5, ease: "power2.in" }, t + 0.45);
+      });
+
+      // 11s+: 3D logo end
+      const E = 11.0;
+      tl.to("#bg", { filter: "blur(14px)", scale: 1.2, duration: 0.9, ease: "power2.inOut" }, E - 0.15);
+      tl.to("#dim", { opacity: 1, duration: 0.8, ease: "power2.inOut" }, E - 0.15);
+      tl.to("#band", { opacity: 0, duration: 0.5 }, E);
+      tl.set("#endcard", { opacity: 1 }, E);
+      tl.fromTo("#logo3d", { rotationY: -80, rotationX: 14, z: -260, opacity: 0 }, { rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: 1.3, ease: "expo.out" }, E + 0.05);
+      tl.to("#logo3d", { rotationY: 6, rotationX: -3, duration: 1.1, ease: "sine.inOut" }, E + 1.35);
+      tl.fromTo("#shine", { backgroundPosition: "120% 0" }, { backgroundPosition: "-20% 0", duration: 1.0, ease: "power2.inOut" }, E + 0.8);
+      const up = (sel, t, d = 0.7) => tl.fromTo(sel, { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: d, ease: "power3.out" }, t);
+      up("#ec-line .t", E + 0.7);
+      up("#ec-cta .pill", E + 1.0, 0.8); up("#ec-cta .note", E + 1.3);
+      tl.to("#ec-cta .pill", { scale: 1.05, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, E + 1.8);
+
+      ["#s1", "#s2", "#s3", "#info", "#endcard"].forEach((s) => tl.set(s, { opacity: 0 }, 0));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
