@@ -1,0 +1,171 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F7F0E6;--ink:#2B1A22;--plum:#5A2A4B;--rose:#B23A62;--muted:#7A6670;
+  --gold:linear-gradient(100deg,#B8893E 0%,#E9C98A 35%,#F8E7C2 50%,#D9AE62 70%,#A97A33 100%);}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;font-family:'Montserrat',sans-serif;color:var(--ink)}
+.slide{width:1080px;height:1080px;position:relative;overflow:hidden;background:var(--cream);margin-bottom:20px}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.serif{font-family:'Cormorant Garamond',serif}
+.gold{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0.04em 0.08em 0.14em}
+.kicker{font-size:22px;letter-spacing:.32em;text-transform:uppercase;font-weight:600}
+.logo-d{position:absolute;top:44px;left:50%;transform:translateX(-50%);width:210px;mix-blend-mode:multiply}
+.logo-l{position:absolute;top:44px;left:50%;transform:translateX(-50%);width:210px}
+.num{position:absolute;bottom:40px;right:48px;font-size:18px;letter-spacing:.2em;font-weight:600}
+.swipe{position:absolute;bottom:40px;left:48px;font-size:18px;letter-spacing:.24em;font-weight:600;text-transform:uppercase}
+
+/* 1 hero */
+#s1 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,14,.55) 0%,rgba(20,10,14,0) 24%,rgba(20,10,14,0) 50%,rgba(20,10,14,.88) 100%)}
+#s1 .txt{position:absolute;left:0;right:0;bottom:96px;text-align:center;color:#fff}
+#s1 .badge{display:inline-block;border:1.5px solid rgba(248,231,194,.8);color:#F8E7C2;border-radius:40px;padding:11px 26px;font-size:19px;letter-spacing:.3em;font-weight:600;margin-bottom:26px}
+#s1 h1{font-size:96px;line-height:.98;font-weight:500;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+#s1 h1 em{font-style:italic}
+#s1 .sub{margin-top:22px;font-size:24px;letter-spacing:.06em;color:rgba(255,255,255,.92)}
+
+/* 2 set */
+#s2 .ph{position:absolute;left:0;right:0;top:0;height:700px;object-fit:cover;width:100%;object-position:50% 62%}
+#s2 .panel{position:absolute;left:0;right:0;top:700px;bottom:0;background:var(--cream);text-align:center;padding-top:52px}
+#s2 h2{font-size:76px;font-weight:500;line-height:1}
+#s2 .row{display:flex;justify-content:center;align-items:center;gap:28px;margin-top:30px}
+#s2 .pill{background:#fff;border:1px solid #E7D9C6;border-radius:60px;padding:16px 30px;font-size:24px;font-weight:600;box-shadow:0 6px 20px rgba(90,42,75,.08)}
+#s2 .plus{font-size:44px;color:var(--plum);font-family:'Cormorant Garamond',serif}
+#s2 .kicker{position:absolute;top:36px;left:48px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+
+/* 3 wear */
+#s3 .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,240,230,.97) 0%,rgba(247,240,230,.92) 36%,rgba(247,240,230,0) 62%)}
+#s3 .txt{position:absolute;left:72px;top:0;bottom:0;width:470px;display:flex;flex-direction:column;justify-content:center}
+#s3 h2{font-size:84px;line-height:.95;font-weight:500;margin:22px 0 40px}
+#s3 .opt{display:flex;gap:20px;align-items:flex-start;margin-bottom:30px}
+#s3 .dot{width:14px;height:14px;border-radius:50%;background:var(--gold);margin-top:10px;flex:none}
+#s3 .opt b{display:block;font-size:26px;margin-bottom:6px}
+#s3 .opt span{font-size:21px;color:var(--muted);line-height:1.4}
+
+/* 4 colours */
+#s4{background:var(--cream)}
+#s4 .grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:8px;padding:8px}
+#s4 .cell{position:relative;overflow:hidden;border-radius:6px}
+#s4 .cell img{width:100%;height:100%;object-fit:cover;transform:scale(1.55);transform-origin:var(--o,50% 52%)}
+#s4 .lab{position:absolute;left:0;right:0;bottom:0;padding:40px 0 20px;text-align:center;color:#fff;font-size:20px;letter-spacing:.28em;font-weight:600;text-transform:uppercase;background:linear-gradient(0deg,rgba(20,10,14,.7),rgba(20,10,14,0))}
+#s4 .title{background:var(--plum);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#s4 .title .n{font-size:170px;line-height:.85;font-weight:500}
+#s4 .title .w{font-size:44px;font-style:italic;margin-top:4px}
+#s4 .title .s{font-size:15px;letter-spacing:.24em;margin-top:20px;color:#E9D3DF;font-weight:600;text-transform:uppercase;line-height:1.7}
+
+/* 5 details */
+#s5 .ph{position:absolute;right:0;top:0;bottom:0;width:540px;height:100%;object-fit:cover}
+#s5 .txt{position:absolute;left:0;top:0;bottom:0;width:540px;padding:0 60px 0 72px;display:flex;flex-direction:column;justify-content:center}
+#s5 h2{font-size:72px;line-height:.98;font-weight:500;margin:20px 0 44px}
+#s5 .f{display:flex;gap:22px;align-items:center;padding:22px 0;border-top:1px solid #E3D3BF}
+#s5 .f:last-child{border-bottom:1px solid #E3D3BF}
+#s5 .ic{width:54px;height:54px;border-radius:50%;border:1.5px solid #C9A260;display:flex;align-items:center;justify-content:center;flex:none}
+#s5 .ic svg{width:26px;height:26px;stroke:#A97A33;fill:none;stroke-width:1.6}
+#s5 .f b{display:block;font-size:24px}
+#s5 .f span{font-size:19px;color:var(--muted)}
+
+/* 6 offer */
+#s6{background:radial-gradient(ellipse at 50% 30%,#3E1E33 0%,#24111D 70%)}
+#s6 .wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;padding-top:178px}
+#s6 .t{font-size:58px;font-weight:500;line-height:1}
+#s6 .t2{font-size:22px;letter-spacing:.3em;font-weight:600;color:#E9D3DF;margin-top:16px;text-transform:uppercase}
+#s6 .price{display:flex;align-items:center;gap:30px;margin-top:40px}
+#s6 .now{font-size:150px;font-weight:600;line-height:1}
+#s6 .side{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+#s6 .was{font-size:38px;color:rgba(255,255,255,.6);text-decoration:line-through;text-decoration-thickness:2px}
+#s6 .off{background:var(--rose);border-radius:40px;padding:10px 24px;font-size:26px;font-weight:700;letter-spacing:.1em}
+#s6 .trust{display:grid;grid-template-columns:1fr 1fr;gap:16px 56px;margin-top:52px;text-align:left}
+#s6 .trust div{font-size:23px;font-weight:500;display:flex;align-items:center;gap:14px}
+#s6 .trust i{width:9px;height:9px;transform:rotate(45deg);background:#E9C98A;flex:none}
+#s6 .cta{margin-top:54px;background:var(--gold);color:#2B1A22;border-radius:60px;padding:24px 62px;font-size:28px;font-weight:700;letter-spacing:.14em;box-shadow:0 10px 40px rgba(233,201,138,.25)}
+#s6 .loved{margin-top:24px;font-size:30px;font-style:italic;color:#F3DDB0}
+.em{color:var(--plum);font-style:italic}
+#s3 .dot{display:block;background:#C9A260}
+#s4 .num{top:40px;bottom:auto}
+</style></head><body>
+
+<!-- 1 -->
+<div class="slide" id="s1">
+  <img class="bgimg" src="img/1.png" style="transform:scale(1.2);transform-origin:50% 100%">
+  <div class="shade"></div>
+  <img class="logo-l" src="logo-light.png">
+  <div class="txt">
+    <div class="badge">NEW LAUNCH</div>
+    <h1 class="serif">Four rings.<br><em class="gold">One statement.</em></h1>
+    <div class="sub">The Luminous Journey Stack</div>
+  </div>
+  <div class="swipe" style="color:rgba(255,255,255,.8)">Swipe →</div>
+  <div class="num" style="color:rgba(255,255,255,.8)">01 / 06</div>
+</div>
+
+<!-- 2 -->
+<div class="slide" id="s2">
+  <img class="ph" src="img/11.png">
+  <div class="panel">
+    <h2 class="serif">The <em class="em">4-piece</em> set</h2>
+    <div class="row">
+      <div class="pill">1 oval stone ring</div><div class="plus">+</div><div class="pill">3 pavé bands</div>
+    </div>
+  </div>
+  <div class="num" style="color:var(--muted)">02 / 06</div>
+</div>
+
+<!-- 3 -->
+<div class="slide" id="s3">
+  <img class="bgimg" src="img/8.png" style="object-position:30% 50%;transform:scale(1.18);transform-origin:72% 45%">
+  <div class="shade"></div>
+  <div class="txt">
+    <div class="kicker" style="color:var(--plum)">Wear it your way</div>
+    <h2 class="serif">Stack it.<br><em class="em">Split it.</em></h2>
+    <div class="opt"><i class="dot"></i><div><b>All four</b><span>for a bold, layered stack</span></div></div>
+    <div class="opt"><i class="dot"></i><div><b>One or two</b><span>for everyday</span></div></div>
+  </div>
+  <div class="num" style="color:var(--muted)">03 / 06</div>
+</div>
+
+<!-- 4 -->
+<div class="slide" id="s4">
+  <div class="grid">
+    <div class="cell title"><div class="n serif">5</div><div class="w serif">colours</div><div class="s">Pick your<br>favourite</div></div>
+    <div class="cell"><img src="img/1.png" style="--o:48% 50%"><div class="lab">Gold</div></div>
+    <div class="cell"><img src="img/6.png" style="--o:54% 47%"><div class="lab">Silver</div></div>
+    <div class="cell"><img src="img/4.png" style="--o:56% 45%"><div class="lab">Red</div></div>
+    <div class="cell"><img src="img/7.png" style="--o:58% 47%"><div class="lab">Green</div></div>
+    <div class="cell"><img src="img/10.png" style="--o:52% 47%"><div class="lab">Black</div></div>
+  </div>
+  <div class="num" style="color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)">04 / 06</div>
+</div>
+
+<!-- 5 -->
+<div class="slide" id="s5">
+  <img class="ph" src="img/5.png" style="object-position:48% 50%">
+  <div class="txt">
+    <div class="kicker" style="color:var(--plum)">The details</div>
+    <h2 class="serif">Made for <em class="em">every day</em></h2>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></div><div><b>Pure stainless steel</b><span>Built for daily wear</span></div></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M3 12h3M18 12h3"/></svg></div><div><b>Adjustable fit</b><span>No ring size needed</span></div></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 1 6-1.5S14 5 12 9"/></svg></div><div><b>Gift-ready</b><span>Arrives boxed</span></div></div>
+  </div>
+  <div class="num" style="color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)">05 / 06</div>
+</div>
+
+<!-- 6 -->
+<div class="slide" id="s6">
+  <img class="logo-l" src="logo-light.png">
+  <div class="wrap">
+    <div class="t serif">The Luminous <em class="gold">Journey</em> Stack</div>
+    <div class="t2">4 rings · 1 set</div>
+    <div class="price">
+      <div class="now serif gold">Rs 1,699</div>
+      <div class="side"><div class="was">Rs 5,500</div><div class="off">69% OFF</div></div>
+    </div>
+    <div class="trust">
+      <div><i></i>Cash on Delivery</div><div><i></i>2-Year Warranty</div>
+      <div><i></i>3–5 Day Delivery</div><div><i></i>14-Day Returns</div>
+    </div>
+    <div class="cta">SHOP NOW · PURPULS.COM</div>
+    <div class="loved serif">Loved by 15K+ customers</div>
+  </div>
+  <div class="num" style="color:rgba(255,255,255,.6)">06 / 06</div>
+</div>
+</body></html>
