@@ -1,0 +1,1 @@
+[0:v]split=3[base][t][o];[o]crop=640:260:40:120,format=gbrp[orig];[t]crop=640:260:40:120,delogo=x=60:y=48:w=522:h=164,gblur=sigma=10,noise=alls=3:allf=t,format=gbrp[pb];[1:v]scale=in_range=full:out_range=full,format=gbrp[m];[orig][pb][m]maskedmerge,format=yuv420p[pm];[base][pm]overlay=40:120:shortest=1[c]
